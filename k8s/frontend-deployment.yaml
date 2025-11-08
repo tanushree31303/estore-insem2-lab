@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: estore-frontend-deployment
+  labels:
+    app: estore-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: estore-frontend
+  template:
+    metadata:
+      labels:
+        app: estore-frontend
+    spec:
+      containers:
+        - name: estore-frontend
+          image: your-dockerhub-username/estore-frontend:latest
+          ports:
+            - containerPort: 3000      # change to your frontend port
+          env:
+            - name: REACT_APP_BACKEND_URL
+              value: "http://estore-backend-service"   # or full URL
